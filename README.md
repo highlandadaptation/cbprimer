@@ -15,3 +15,7 @@ Rscript --vanilla figure2/maize_sites.R
 ```
 
 The script uses local inputs and writes both formats to `figure2/`.
+
+# Maize uses
+
+[Maize uses in the U.S., 2015-2024](maize-uses/). Data from [USDA Economic Research Service Feed Grains Yearbook data, 2026](https://www.ers.usda.gov/data-products/feed-grains-database/feed-grains-yearbook-tables).
