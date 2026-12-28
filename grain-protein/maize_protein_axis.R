@@ -3,7 +3,9 @@
 #
 # Data: yearly strain means, 1896-2004, % protein on a dry weight basis.
 #   Original: University of Illinois, https://www.ideals.illinois.edu/items/3731
-#   Copy used: https://github.com/cooplab/popgen-notes (downloaded if not found locally)
+#   Copy used: https://github.com/cooplab/popgen-notes (fixed version; downloaded on first run, then reused)
+#   If the data are used, acknowledge the University of Illinois at Urbana-Champaign and the
+#   Illinois long-term selection experiment for oil and protein in corn.
 library(ggplot2)
 
 # Read and write next to this script, whatever the working directory
@@ -13,9 +15,15 @@ folder <- if (is.na(script)) getwd() else dirname(normalizePath(script))
 file_here <- function(name) file.path(folder, name)
 
 csv <- file_here("illinois_LTSE_means_1896_2004.csv")
-url <- paste0("https://raw.githubusercontent.com/cooplab/popgen-notes/master/Journal_figs/",
+url <- paste0("https://raw.githubusercontent.com/cooplab/popgen-notes/8c1f59f3aaed2da5e037be6bf032e5505f27d606/Journal_figs/",
               "Quant_gen/Illinois_long_term_selection_corn/timmed_corn_LTS_table.csv")
-if (!file.exists(csv)) download.file(url, csv, mode = "wb")
+md5 <- "cacc629e52da47569435915b96acdc9e"
+if (!file.exists(csv)) {
+  tmp <- tempfile(fileext = ".csv")
+  download.file(url, tmp, mode = "wb", quiet = TRUE)
+  if (unname(tools::md5sum(tmp)) != md5) stop("Downloaded data differ from the expected file: ", url)
+  file.copy(tmp, csv)
+}
 
 # Column names repeat in the file: first set = generation number, second set (".1") = mean
 raw <- read.csv(csv, na.strings = ".", fileEncoding = "UTF-8-BOM")
