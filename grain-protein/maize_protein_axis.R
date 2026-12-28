@@ -2,8 +2,8 @@
 # Run Rscript --vanilla grain-protein/maize_protein_axis.R or source in RStudio (needs only ggplot2).
 #
 # Data: yearly strain means, 1896-2004, % protein on a dry weight basis.
-#   Original: University of Illinois, https://www.ideals.illinois.edu/items/3731
-#   Copy used: https://github.com/cooplab/popgen-notes (fixed version; downloaded on first run, then reused)
+#   University of Illinois, "Means by year and generation", file GENMNS&GEN.txt
+#   https://www.ideals.illinois.edu/items/3731 (not stored in this repository)
 #   If the data are used, acknowledge the University of Illinois at Urbana-Champaign and the
 #   Illinois long-term selection experiment for oil and protein in corn.
 library(ggplot2)
@@ -14,21 +14,30 @@ if (is.null(script)) script <- sub("^--file=", "", grep("^--file=", commandArgs(
 folder <- if (is.na(script)) getwd() else dirname(normalizePath(script))
 file_here <- function(name) file.path(folder, name)
 
-csv <- file_here("illinois_LTSE_means_1896_2004.csv")
-url <- paste0("https://raw.githubusercontent.com/cooplab/popgen-notes/8c1f59f3aaed2da5e037be6bf032e5505f27d606/Journal_figs/",
-              "Quant_gen/Illinois_long_term_selection_corn/timmed_corn_LTS_table.csv")
-md5 <- "cacc629e52da47569435915b96acdc9e"
-if (!file.exists(csv)) {
-  tmp <- tempfile(fileext = ".csv")
-  download.file(url, tmp, mode = "wb", quiet = TRUE)
-  if (unname(tools::md5sum(tmp)) != md5) stop("Downloaded data differ from the expected file: ", url)
-  file.copy(tmp, csv)
+# Use the data file if it is already here, otherwise download it from the University of Illinois
+data_file <- file_here("GENMNS_GEN.txt")
+if (!file.exists(data_file)) {
+  tmp <- tempfile(fileext = ".txt")
+  ok <- tryCatch(download.file("https://www.ideals.illinois.edu/items/3731/bitstreams/13185/object",
+                               tmp, mode = "wb", quiet = TRUE) == 0,
+                 error = function(e) FALSE, warning = function(w) FALSE)
+  if (!ok || unname(tools::md5sum(tmp)) != "a3ed1fd0e75d4086cc826551c3cca10b")
+    stop("Could not download the expected data file. Download GENMNS&GEN.txt from\n",
+         "  https://www.ideals.illinois.edu/items/3731\nand save it as\n  ", data_file, call. = FALSE)
+  invisible(file.copy(tmp, data_file))
 }
 
-# Column names repeat in the file: first set = generation number, second set (".1") = mean
-raw <- read.csv(csv, na.strings = ".", fileEncoding = "UTF-8-BOM")
-d <- rbind(data.frame(year = raw$YR, strain = "IHP", protein = raw$IHP.1),
-           data.frame(year = raw$YR, strain = "ILP", protein = raw$ILP.1))
+# Data rows start with a year. The last ten columns are the strain means, IHP then ILP first.
+# Counting from the end is needed because the 1985 row is missing a generation-number column.
+rows <- strsplit(trimws(grep("^ *(18|19|20)[0-9]{2} ", readLines(data_file), value = TRUE)), " +")
+value <- function(from_end) {
+  x <- vapply(rows, function(r) r[length(r) - from_end], "")
+  as.numeric(ifelse(x == ".", NA, x))
+}
+year <- vapply(rows, function(r) as.numeric(r[1]), 0)
+stopifnot(length(rows) == 105, year[1] == 1896, year[105] == 2004)
+d <- rbind(data.frame(year = year, strain = "IHP", protein = value(9)),
+           data.frame(year = year, strain = "ILP", protein = value(8)))
 # Fill in absent years as NA so lines break where there are no data
 d <- merge(expand.grid(year = 1896:2004, strain = c("IHP", "ILP")), d, all.x = TRUE)
 d <- d[order(d$strain, d$year), ]

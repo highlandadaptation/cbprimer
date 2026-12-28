@@ -34,13 +34,13 @@ With R and the `ggplot2` package installed, run this command from the repository
 Rscript --vanilla grain-protein/maize_protein_axis.R
 ```
 
-The script downloads the [Illinois data](https://www.ideals.illinois.edu/items/3731) on the first run, from the copy in [cooplab/popgen-notes](https://github.com/cooplab/popgen-notes/tree/master/Journal_figs/Quant_gen/Illinois_long_term_selection_corn), then reuses the downloaded file. It writes both formats to `grain-protein/`. The data file is not included in this repository.
+The script uses `GENMNS&GEN.txt` from the [University of Illinois](https://www.ideals.illinois.edu/items/3731), which is not included in this repository. If the file is not in `grain-protein/`, the script tries to download it. If that fails, download it from that page and save it as `grain-protein/GENMNS_GEN.txt`. The script writes both formats to `grain-protein/`.
 
 ### Sources for the grain protein figure
 
 | Element | Value | Source |
 |---|---|---|
-| Illinois High and Low Protein | Yearly means, % protein, dry weight basis | [University of Illinois data file, 1896–2004](https://www.ideals.illinois.edu/items/3731), from the copy in [cooplab/popgen-notes](https://github.com/cooplab/popgen-notes/tree/master/Journal_figs/Quant_gen/Illinois_long_term_selection_corn) |
+| Illinois High and Low Protein | Yearly means, % protein, dry weight basis | [University of Illinois data file, 1896–2004](https://www.ideals.illinois.edu/items/3731) |
 | CERCA target and modern hybrids | ~4% and ~8% | [USDA-ARS CERCA project 444337](https://www.ars.usda.gov/research/project?accnNo=444337) |
 | High-protein breeding, *THP9-T* + *THP3-T* | 12–13%, from 8.5% in the hybrid Zhengdan958 | [Huang et al. 2026](https://doi.org/10.1038/s41586-026-10575-8); value from the [news release](https://www.eurekalert.org/news-releases/1131205) |
 | Teosinte | 20–30% | [Huang et al. 2022](https://doi.org/10.1038/s41586-022-05441-2); value from the [news release](https://www.eurekalert.org/news-releases/971327) |
