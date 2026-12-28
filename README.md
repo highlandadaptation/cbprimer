@@ -24,6 +24,8 @@ The script uses local inputs and writes both formats to `figure2/`.
 
 The [grain-protein directory](grain-protein/) contains the [R script](grain-protein/maize_protein_axis.R) and the finished figure in [PNG](grain-protein/maize_protein_axis.png) and [PDF](grain-protein/maize_protein_axis.pdf) formats.
 
+![Line plot of yearly mean grain protein in the Illinois High and Low Protein maize strains, 1896 to 2004, with bands for teosinte, high-protein breeding, and the CERCA target](grain-protein/maize_protein_axis.png)
+
 **[Grain protein in maize: a century of selection and two opposing goals](grain-protein/).** Mean grain protein in the Illinois High Protein and Low Protein strains, 1896–2004, both derived from one founder population (open circle, 10.9%). Gaps are years without data; the Low Protein series ends in 1994. Arrows show two breeding directions from modern hybrids (~8%, dashed line): down to the CERCA target (~4%, blue) and up to the 12–13% reported for a hybrid carrying teosinte *THP9* and *THP3* alleles (orange). Grey band, reported range for teosinte (20–30%). Illinois values are on a dry-weight basis; other values are approximate. Data from the [University of Illinois long-term selection experiment for oil and protein in corn](https://www.ideals.illinois.edu/items/3731), University of Illinois at Urbana-Champaign; CERCA target and hybrid value from [USDA-ARS](https://www.ars.usda.gov/research/project?accnNo=444337); high-protein hybrid from [Huang et al. 2026](https://doi.org/10.1038/s41586-026-10575-8); teosinte range from [Huang et al. 2022](https://doi.org/10.1038/s41586-022-05441-2), as reported in the [accompanying news release](https://www.eurekalert.org/news-releases/971327).
 
 ### Reproduce figure
