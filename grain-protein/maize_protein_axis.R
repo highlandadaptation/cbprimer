@@ -3,7 +3,7 @@
 #
 # Data: yearly strain means, 1896-2004, % protein on a dry weight basis.
 #   University of Illinois, "Means by year and generation", file GENMNS&GEN.txt
-#   https://www.ideals.illinois.edu/items/3731 (not stored in this repository)
+#   https://www.ideals.illinois.edu/items/3731 (save next to this script as GENMNS_GEN.txt)
 #   If the data are used, acknowledge the University of Illinois at Urbana-Champaign and the
 #   Illinois long-term selection experiment for oil and protein in corn.
 library(ggplot2)
@@ -14,18 +14,7 @@ if (is.null(script)) script <- sub("^--file=", "", grep("^--file=", commandArgs(
 folder <- if (is.na(script)) getwd() else dirname(normalizePath(script))
 file_here <- function(name) file.path(folder, name)
 
-# Use the data file if it is already here, otherwise download it from the University of Illinois
 data_file <- file_here("GENMNS_GEN.txt")
-if (!file.exists(data_file)) {
-  tmp <- tempfile(fileext = ".txt")
-  ok <- tryCatch(download.file("https://www.ideals.illinois.edu/items/3731/bitstreams/13185/object",
-                               tmp, mode = "wb", quiet = TRUE) == 0,
-                 error = function(e) FALSE, warning = function(w) FALSE)
-  if (!ok || unname(tools::md5sum(tmp)) != "a3ed1fd0e75d4086cc826551c3cca10b")
-    stop("Could not download the expected data file. Download GENMNS&GEN.txt from\n",
-         "  https://www.ideals.illinois.edu/items/3731\nand save it as\n  ", data_file, call. = FALSE)
-  invisible(file.copy(tmp, data_file))
-}
 
 # Data rows start with a year. The last ten columns are the strain means, IHP then ILP first.
 # Counting from the end is needed because the 1985 row is missing a generation-number column.

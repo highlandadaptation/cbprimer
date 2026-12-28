@@ -34,7 +34,7 @@ With R and the `ggplot2` package installed, run this command from the repository
 Rscript --vanilla grain-protein/maize_protein_axis.R
 ```
 
-The script uses `GENMNS&GEN.txt` from the [University of Illinois](https://www.ideals.illinois.edu/items/3731), which is not included in this repository. If the file is not in `grain-protein/`, the script tries to download it. If that fails, download it from that page and save it as `grain-protein/GENMNS_GEN.txt`. The script writes both formats to `grain-protein/`.
+The script reads `GENMNS&GEN.txt` from the [University of Illinois](https://www.ideals.illinois.edu/items/3731), saved as `grain-protein/GENMNS_GEN.txt` (not included in this repository), and writes both formats to `grain-protein/`.
 
 ### Sources for the grain protein figure
 
