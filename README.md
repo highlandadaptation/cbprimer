@@ -6,7 +6,7 @@ The [figure2 directory](figure2/) contains the [R script](figure2/maize_sites.R)
 
 Site locations and dates come from [Maize Moving](https://doi.org/10.6084/m9.figshare.12781307.v1).
 
-### Reproduce Figure 2
+### Reproduce figure
 
 With R and the `png` package installed, run this command from the repository root.
 
@@ -26,7 +26,7 @@ The [grain-protein directory](grain-protein/) contains the [R script](grain-prot
 
 The figure shows yearly mean grain protein in the Illinois High Protein and Low Protein strains, 1896–2004, with present-day breeding targets and teosinte overlaid.
 
-## Reproduce the grain protein figure
+### Reproduce figure
 
 With R and the `ggplot2` package installed, run this command from the repository root.
 
@@ -36,7 +36,7 @@ Rscript --vanilla grain-protein/maize_protein_axis.R
 
 The script uses the local data file and writes both formats to `grain-protein/`.
 
-## Sources for the grain protein figure
+### Sources for the grain protein figure
 
 | Element | Value | Source |
 |---|---|---|
