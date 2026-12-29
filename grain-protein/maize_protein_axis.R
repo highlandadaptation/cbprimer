@@ -32,7 +32,9 @@ d <- merge(expand.grid(year = 1896:2004, strain = c("IHP", "ILP")), d, all.x = T
 d <- d[order(d$strain, d$year), ]
 
 # ---- Reference values (edit here) ----
-teosinte <- c(20, 30)    # reported range
+# Flint-Garcia et al. 2009, Table 1: 11 parviglumis accessions, 26.49-30.72% as measured,
+# converted to dry weight with each accession's own moisture, to match the Illinois data
+teosinte <- c(29.6, 34.3)
 thp      <- c(12, 13)    # THP9-T + THP3-T in Zhengdan958
 hybrid   <- 8            # modern hybrids
 cerca    <- 4            # CERCA target; band is +/- 0.2 for visibility only
@@ -59,7 +61,7 @@ p <- ggplot(d, aes(year, protein, group = strain)) +
   annotate("point", x = xa, y = hybrid, size = 2.2, colour = ink2) +
   lab(22, "Illinois High Protein", "bold", x = 1930, hjust = 1) +
   lab(5.2, "Illinois Low Protein", "bold", x = 1930, hjust = 1) +
-  lab(25.7, "Teosinte") + lab(24.3, "20\u201330%") +
+  lab(32.7, "Teosinte") + lab(31.3, "29.6\u201334.3%") +
   lab(13.9, "High-protein breeding") + lab(12.5, "THP9-T + THP3-T", "italic") + lab(11.1, "12\u201313%") +
   lab(hybrid, "Modern hybrids, ~8%") + lab(cerca, "CERCA target, ~4%") +
   scale_x_continuous(breaks = seq(1900, 2000, 20), expand = c(0, 0)) +
